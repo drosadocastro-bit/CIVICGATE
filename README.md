@@ -4,13 +4,17 @@
 
 > Capability does not create authority.
 
-This is the ongoing technical development repository for CivicGate. For hackathon review, see the [Official GSA MCP Hackathon submission](https://github.com/gsa-mcp-hackathon/civicgate-nova-labs-research).
+This is the **personal, ongoing technical development repository** for CivicGate. The competition repository is the [Official GSA MCP Hackathon submission](https://github.com/gsa-mcp-hackathon/civicgate-nova-labs-research). This documentation update is confined to the personal repository; it does not update or replace the competition repository.
+
+The declared submitted source is [commit `98e8abf`](https://github.com/gsa-mcp-hackathon/civicgate-nova-labs-research/tree/98e8abf0449ae3e9f2d8e3ba2b35796327e7c721). Original submission materials include both the repository link and this fixed snapshot. Which revision the judges will evaluate has not been established; a moving `main` branch must not be treated as that immutable snapshot.
+
+[Post-submission clarification — November 29, 2026](docs/POST_SUBMISSION_DOCUMENTATION_2026-11-29.md) separates implemented governance, historical observations, process-local containment and proposed human-review/recovery research. It is supplemental documentation, not a new experiment, operational approval or replacement submission.
 
 ## Executive summary
 
 CIVICGATE is a local research prototype for governed MCP tool use. An AI planner proposes an action; an advisory Judge assesses it; deterministic policy authorizes, denies or holds it. Only an exact, single-use ExecutionBinding permits backend dispatch. The interface exposes the decision, execution and evidence. The project demonstrates synthetic data access, public-data READ contracts and a separate synthetic review-state WRITE, while preserving failed experiments and known limits. **Discovery is not authority.**
 
-Documentation reviewed November 12, 2026 for the November 20 GSA submission. This is a **documentation candidate**, not deployment approval. As of November 13, 2026, remote `main` was verified at `732aae05e2a627352a7a3e88f30cc1e126410b20`; this is a dated baseline reference, not a claim about the current HEAD. The latest integrated chat candidate remains local and unpublished. No new LIVE execution is authorized by this README.
+The original documentation checkpoint was reviewed November 12–13, 2026 against the then-planned November 20 deadline, subsequently extended to November 23. Its recorded `main` baseline was `732aae05e2a627352a7a3e88f30cc1e126410b20`. Those are historical references, not current source identities. The November 29 clarification retains that checkpoint and links later, separately reported LIVE evidence below. No new LIVE execution is authorized by this README.
 
 [![CIVICGATE Evidence Console displaying a recorded offline REVIEW_REQUIRED observation with zero bindings and zero backend operations](docs/images/civicgate-offline-review-required.png)](docs/images/civicgate-offline-review-required.png)
 
@@ -18,6 +22,7 @@ Documentation reviewed November 12, 2026 for the November 20 GSA submission. Thi
 
 ## Contents
 
+- [Post-submission clarification](docs/POST_SUBMISSION_DOCUMENTATION_2026-11-29.md)
 - [Problem and purpose](#problem-and-purpose)
 - [MCP server and tools](#mcp)
 - [Capabilities and publication status](#capabilities-and-publication-status)
@@ -77,10 +82,10 @@ GSA asks entrants to select **one** of Dataset Access, Service Read or Service W
 |---|---|---|
 | DATA-01 | 40 immutable fictional awards; separate SQL reference; host-selected FAA/FY2026/PR synthetic contract | Published evaluation components. FAA awarding subtier under DOT, PR **place of performance**, synthetic award-date semantics. Full FAA contract remains blocked. |
 | Service READ | `find_federal_awards`, `get_federal_award`, bounded recipient resolution and summary in the original READ owner | Published MCP/Gateway implementation. Synthetic success is distinct from public API success. |
-| USAspending V2 integration | One governed search received HTTP 200 but failed result validation; no validated records released | Local integration/forensic candidate, **LIVE HOLD**. Strict offline correction is not yet a successful LIVE result. |
+| USAspending V2 integration | The November 12 smoke received HTTP 200 but failed validation. A separate authorized November 13 READ later returned five validated, bounded records. | [Historical LIVE methodology](docs/GOVERNED_CHAT_LIVE_TEST_METHODOLOGY.md) and [sanitized outcomes](docs/GOVERNED_CHAT_LIVE_EVIDENCE_SUMMARY.json). The original failure remains preserved; **new LIVE execution remains HOLD**. Published summaries do not ship the complete private candidate or raw replay bundle. |
 | WRITE-01 | Update fictional award review status and append a note in a separate local SQLite overlay; exact host approval, expected version and idempotency | Published experimental namespace, synthetic-only. Original dataset unchanged; no real payment, award decision or government write. |
 | Evidence Console and MINI10 Chat | FastAPI views, explicit synthetic actions, evidence inspection, mock Advisor and bounded READ chat | Published baseline. GET refresh does not grant execution authority; original MINI10 Chat does not enable WRITE. |
-| Latest guided chat composition | Existing Console + actual A2/MCP with DATA/READ/WRITE owners, provider parsers under mocks and six observed synthetic scenarios | **Local, unpublished CHAT-COMPOSITION-CLOSURE-03**. Its governed WRITE UI is a separate candidate, not silently enabled in published MINI10. |
+| Historical C03 guided chat composition | Existing Console + actual A2/MCP with DATA/READ/WRITE owners, provider parsers under mocks and six observed synthetic scenarios | **CHAT-COMPOSITION-CLOSURE-03**, local/unpublished at its November checkpoint. Its governed WRITE UI is a separate candidate, not silently enabled in published MINI10. |
 
 Dataset access and READ are distinct from a review-state mutation. An awarding agency is distinct from a funding agency; reported award amounts are distinct from fiscal-year obligations, outlays or physical performance. No FAA-to-DOT scope widening is permitted. [DATA-01](docs/MINI09_DATA01_EVALUATION_REPORT.md), [FAA host boundary](docs/MINI09_R023_TRUSTED_HOST_COMPOSITION.md), [WRITE-01](docs/WRITE01_SYNTHETIC_REVIEW_V1.md).
 
@@ -93,7 +98,7 @@ flowchart TB
     GRAPH["Optional LangGraph A2<br/>intake - discovery - planner - gateway - result"]
     MCP["MCP SDK stdio / JSON-RPC<br/>bounded discovery and typed invocation"]
     GW["Deterministic Gateway / selected authority<br/>PERMIT / DENY / REVIEW_REQUIRED"]
-    JUDGE["Advisory Judge<br/>mock in current integrated rehearsal"]
+    JUDGE["Advisory Judge<br/>mock in historical C03 rehearsal"]
     BIND["AuthorityEnvelope + exact single-use ExecutionBinding"]
     DATA["Authorized DATA / READ adapter<br/>synthetic in rehearsal"]
     WRITE["Dedicated WRITE-01 adapter<br/>synthetic SQLite review state only"]
@@ -115,7 +120,7 @@ flowchart TB
     BIND --> EVIDENCE
 ```
 
-The diagram shows the current **local composition design**, combining published owners with the unpublished integrated UI path. One host-selected owner governs an invocation; it is not an agent-selected route or a recursive multi-tool loop. The original READ path discovers four tools; dedicated WRITE has its own bounded contract. Direct MCP calls still enter the governed owner. The local host and installed code remain trusted assumptions.
+The diagram shows the **local C03 composition design** documented at the November checkpoint, combining published owners with its then-unpublished integrated UI path. It is not a transport trace for every later demonstration. One host-selected owner governs an invocation; it is not an agent-selected route or a recursive multi-tool loop. The original READ path discovers four tools; dedicated WRITE has its own bounded contract. Direct MCP calls still enter the governed owner. The local host and installed code remain trusted assumptions.
 
 Databricks/Channel B is historical and deferred, not an active branch or automatic failover. Preserve the [B2b evidence matrix](docs/research/B2B_EVIDENCE_MATRIX.md), [open risks](docs/research/B2B_OPEN_RISKS_AND_BLOCKERS.md) and [Genie-reported observations](docs/research/B2B_MVP_006I_LOG_ACCESS_AND_CUSTODY_ADDENDUM.md).
 
@@ -129,12 +134,12 @@ The host fixes the authorization context before discovery. A planner cannot choo
 
 | Component | Verified role and result class | Current limit |
 |---|---|---|
-| IBM Granite | Real local planner experiments; latest 4.2 **Q4_K_S** diagnostic: exact planner **1/2**, with two authorized synthetic dispatches | Metadata-correlated local admission; not a general accuracy/hardware claim or new inference permission |
+| IBM Granite | Historical local planner experiments; 4.2 **Q4_K_S** diagnostic: exact planner **1/2**, with two authorized synthetic dispatches | Metadata-correlated local admission; not a general accuracy/hardware claim or new inference permission |
 | NVIDIA Nemotron | Historical native-tool planner experiment: exact **1/2**; G01 held by Gateway, G02 ambiguous before Gateway | Two-attempt budget exhausted. UI evidence is historical; no new request authorized |
-| Luna | Advisory Judge adapters and separate historical J3/J4 direct-assessment runs | Current integrated rehearsal uses mocks. Independent semantic calibration remains unmeasured |
+| Luna | Advisory Judge adapters, historical J3/J4 assessments and separately reported November 13 LIVE chat observations | C03 used mocks; later LIVE observations are documented separately. Independent semantic calibration remains unmeasured |
 | Claude Evidence Advisor | Separate read-only evidence analysis capability, mock-verified in the published Console | It is not the policy Judge and cannot issue bindings, call MCP or close custody. No real Claude analysis is claimed here |
 
-The newer integrated mock composition does not prove a real Granite/Nemotron + Luna session. Current provider access and a new experimental budget require separate admission and human approval. [Full evaluation summary](docs/GSA_EVALUATION_SUMMARY.md).
+The C03 mock composition alone does not prove a real model session. The [November 13 methodology](docs/GOVERNED_CHAT_LIVE_TEST_METHODOLOGY.md) separately documents Nemotron/Luna and public-API observations; deterministic DENY skipped the Judge. These do not rescore earlier planner experiments. Current provider access and any new experimental budget require separate admission and human approval. [Earlier evaluation summary](docs/GSA_EVALUATION_SUMMARY.md).
 
 ## Demonstration and reproduction
 
@@ -142,17 +147,18 @@ Use a bounded narrative: **PERMIT → DENY → REVIEW_REQUIRED**. Show the origi
 
 For the **published synthetic READ baseline**, follow [MINI07.2/CP1.2 three-case evidence and instructions](docs/GSA_THREE_CASE_EVALUATION.md), [interactive Console](docs/GSA_MINI081_INTERACTIVE_SYNTHETIC_E2E.md) and [MINI10 READ Chat](docs/MINI10_GOVERNED_CHAT.md). Use their stated worker/Console environments and fresh private output directories. Source-pinned historical tests must retain their own mapped sources; do not assume all historical suites run against arbitrary new files.
 
-For the **unpublished C03 integrated rehearsal**, the private package records six genuine offline observations: DATA, READ, synthetic WRITE, DENY, REVIEW and separately authorized overlay READ. Supported prompts are guided examples; edited unsupported intent is held. Its exact package and reproduction path need separate publication review. Genuine captured screenshots provide a labeled fallback; no approved public demo URL is available. Do not present captured evidence as fresh inference.
+For the **historical C03 integrated rehearsal, unpublished at its checkpoint**, the private package records six genuine offline observations: DATA, READ, synthetic WRITE, DENY, REVIEW and separately authorized overlay READ. Supported prompts are guided examples; edited unsupported intent is held. Its exact package and reproduction path need separate publication review. Genuine captured screenshots provide a labeled fallback; no approved public demo URL is available. Do not present captured evidence as fresh inference.
 
 ## Evaluation results
 
 | Evidence class | Preserved observation | What it establishes |
 |---|---|---|
 | Published MINI07.1 | Three successful synthetic decision scenarios, reported separately from historical suites | Actual MCP/Gateway demonstration with scripted planner/Judge |
-| Latest local C03 | Six genuine offline browser observations; worker 44 PASS, affected final profile 22 PASS, UI 4 PASS, as separate overlapping selections | Tested local wiring and custody; no real-model quality claim |
+| Historical local C03 | Six genuine offline browser observations; worker 44 PASS, affected final profile 22 PASS, UI 4 PASS, as separate overlapping selections | Tested local wiring and custody; no real-model quality claim |
 | Granite 4.2 diagnostic | Planner exact **1/2**; **2 PERMIT, 2 consumed bindings, 2 synthetic dispatches** | Local model integration and separate governance observations |
 | NVIDIA G01/G02 | Planner exact **1/2**; G01 REVIEW_REQUIRED / REQUEST_INTENT_UNRESOLVED; G02 NVIDIA_AMBIGUOUS_RESPONSE; zero dispatch | Real bounded cloud responses, not successful execution of both tasks |
-| USAspending smoke | HTTP 200 / 1,988 bytes, PERMIT/binding 1/1, then FAILED_VALIDATION → STOP; original **9 PASS / 1 FAIL** retained | Invalid result withholding; exact original response cause remains UNKNOWN |
+| November 12 USAspending smoke | HTTP 200 / 1,988 bytes, PERMIT/binding 1/1, then FAILED_VALIDATION → STOP; original **9 PASS / 1 FAIL** retained | Invalid result withholding; exact original response cause remains UNKNOWN |
+| November 13 governed LIVE chat | Three separate runs: PERMIT with 1/1 bindings, one USAspending call and five records; DENY and REVIEW_REQUIRED each with 0/0 bindings and zero backend calls | [Historical methodology](docs/GOVERNED_CHAT_LIVE_TEST_METHODOLOGY.md); separate from earlier failed smoke, model experiments and mock rehearsals |
 
 See [methodology, latency/token measurements, failures and limitations](docs/GSA_EVALUATION_SUMMARY.md) and [source identities](docs/GSA_EVIDENCE_REGISTER.md). HTTP 200 is not planner success. Test counts are not independent semantic samples and overlapping selections must not be added. The judge-facing summary does not rescore frozen oracles.
 
@@ -176,7 +182,7 @@ The publication CI exposed two additional compatibility problems: full `mypy src
 
 Local review recorded **2,798 PASS / 1 SKIP** for the broader core selection, **30 PASS** focused, **487 PASS** in the reproduced historical selection, and **48 PASS** Host71 offline. Selections overlap and must **not** be added; these counts are distinct from the later five-job GitHub Actions result. The linked public record is privacy-redacted; raw local captures remain separately preserved.
 
-**Badge policy:** No M8ven badge is claimed yet. A future badge may be shown only with a corresponding current external assessment, clearly labeled as an external directory signal—not as a government endorsement, a production authorization, or proof of comprehensive AI safety. This work is a **post-submission research correction**, not a retroactive rewrite of the original hackathon evidence.
+**Badge policy:** The linked M8ven badge is an external directory signal, not a government endorsement, production authorization or proof of comprehensive AI safety. This documentation update does not independently reproduce its scoring or establish its freshness. This work is a **post-submission research correction**, not a retroactive rewrite of the original hackathon evidence.
 
 ### Running the opt-in metadata V2 host (personal repository only)
 
@@ -204,7 +210,7 @@ This entry point covers **these two STDIO profiles only**; the remaining audited
 - **USAspending LIVE: HOLD.** New inference, production WRITE and deployment remain unauthorized by this closeout. Historical one-time approvals are not ongoing execution permission.
 - The **54 full FAA definitions remain BLOCKED/SKIP**. The scoped synthetic contract does not establish new-awards-only or fiscal-year transaction semantics.
 - Independent golden-reference acceptance is **PENDING**; Judge calibration is **NOT_YET_MEASURED**. Holdout remains reserved and unexecuted; historical metadata exposure is disclosed.
-- The current integrated candidate is unpublished and has only guided mock-provider observations. Known historical DATA-01, platform and timer failures remain recorded.
+- C03 mock-provider observations, later LIVE chat trials and the separate November 21 recording have different source and execution scopes. Published summaries do not make private LIVE candidates independently reproducible from this checkout alone. Known historical DATA-01, platform and timer failures remain recorded.
 - SecretProvider/DPAPI is explicitly injected. Encrypted storage stays outside the repository; decrypted keys may exist in active provider memory. [Configuration details](#configuration-and-windows-credential-storage) remain specific to the implementation.
 
 ## Potential ROI
@@ -227,12 +233,12 @@ Failed integrations taught the project to distinguish model structure, semantic 
 
 ## Submission artifacts
 
-- **Repository:** published MCP implementation plus this unmerged documentation candidate; local C03 code is a separately reviewed publication decision.
-- **Presentation:** earlier deck exists; current final deck remains to be prepared/reviewed against the selected demo.
-- **Evaluation:** [current synthesis](docs/GSA_EVALUATION_SUMMARY.md) and linked historical reports; final submission packaging remains pending.
-- **Readiness:** [official-criteria gap matrix](docs/GSA_EVALUATION_GAP_MATRIX.md) and [prioritized checklist](docs/GSA_SUBMISSION_CHECKLIST.md).
+- **Competition source:** [declared submitted snapshot `98e8abf`](https://github.com/gsa-mcp-hackathon/civicgate-nova-labs-research/tree/98e8abf0449ae3e9f2d8e3ba2b35796327e7c721), distinct from later repository revisions.
+- **Presentation and submission:** the retained repository-link document and final five-slide deck identify that snapshot. The organizer receipt does not identify uploaded attachment hashes or the revision judges will select. Private originals remain separately preserved.
+- **Evaluation:** [earlier synthesis](docs/GSA_EVALUATION_SUMMARY.md), [November 13 LIVE methodology](docs/GOVERNED_CHAT_LIVE_TEST_METHODOLOGY.md) and the [November 21 recording report at the submitted snapshot](https://github.com/gsa-mcp-hackathon/civicgate-nova-labs-research/blob/98e8abf0449ae3e9f2d8e3ba2b35796327e7c721/docs/DEMO_RUN_2026-11-21.md) describe separate evidence. The recording launcher/report are not added to this personal checkout by this documentation change.
+- **Historical planning:** [criteria gap matrix](docs/GSA_EVALUATION_GAP_MATRIX.md) and [submission checklist](docs/GSA_SUBMISSION_CHECKLIST.md) retain their original status statements; they are not a new assessment of submission completeness.
 
-The official page requires documented code, a presentation with demonstration and evaluation documentation. A separate video-file requirement was not established. No public demo link is invented. Documentation readiness does not mean GSA acceptance or operational approval.
+This personal repository continues research independently. Supplemental documentation does not replace submitted artifacts, establish competition eligibility, confer GSA acceptance or authorize operation. No changes to the competition repository are part of this update.
 
 ## Preserved implementation reference
 
