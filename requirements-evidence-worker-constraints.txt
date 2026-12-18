@@ -1,7 +1,8 @@
-# Worker/core only: recorded A2 identities with three explicit security updates.
+# Worker/core only: recorded A2 identities with explicit security updates.
 # certifi: 2026.7.22 -> 2026.10.18 (HTTP trust data).
 # filelock: 4.1.1 -> 4.2.1 (audit tooling); setuptools: 84.0.0 -> 84.1.0 (installer).
 # The existing accepted environment is untouched. MCP, LangGraph, Pydantic and HTTPX stay pinned.
+# December 2026: update filelock and use upstream SDK releases that replace orjson with meteorjson.
 # Do not apply these constraints to the separate console or typing-only environment.
 CacheControl==0.14.4
 PyJWT==2.15.1
@@ -21,7 +22,7 @@ cryptography==50.0.2
 cyclonedx-python-lib==11.12.0
 defusedxml==0.7.1
 distro==1.9.0
-filelock==4.2.1
+filelock==4.3.0
 h11==0.16.0
 httpcore2==2.13.1
 httpcore==1.0.9
@@ -38,18 +39,18 @@ langchain-core==1.6.10
 langchain-protocol==0.0.19
 langgraph-checkpoint==4.3.0
 langgraph-prebuilt==1.1.0
-langgraph-sdk==0.4.7
+langgraph-sdk==0.4.16
 langgraph==1.2.15
-langsmith==0.14.8
+langsmith==0.16.12
 librt==0.16.0
 license-expression==30.4.4
 markdown-it-py==4.2.0
 mcp==1.30.0
 mdurl==0.1.2
+meteorjson==3.13.0
 msgpack==1.2.3
 mypy==2.3.1
 mypy_extensions==1.1.0
-orjson==3.13.0
 ormsgpack==1.12.2
 packageurl-python==0.17.6
 packaging==26.3
