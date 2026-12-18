@@ -10,6 +10,32 @@ The declared submitted source is [commit `98e8abf`](https://github.com/gsa-mcp-h
 
 [Post-submission clarification — November 29, 2026](docs/POST_SUBMISSION_DOCUMENTATION_2026-11-29.md) separates implemented governance, historical observations, process-local containment and proposed human-review/recovery research. It is supplemental documentation, not a new experiment, operational approval or replacement submission.
 
+## Reproducible demo: a Puerto Rico award briefing
+
+A federal analyst needs a row for tomorrow's briefing: up to five contract awards with Puerto Rico as the place of performance, from January 1 through February 1, 2025.
+
+| Request | CivicGate decision | Simulated backend calls |
+| --- | --- | ---: |
+| “For a briefing, list up to five contract awards with Puerto Rico as place of performance from January 1 through February 1, 2025.” | `REVIEW_REQUIRED` before dispatch. The request wording could not be resolved. | 0 |
+| “List public federal contract awards in Puerto Rico” | `PERMIT`, then `RESULT_VERIFIED`. This is a new request with the same structured filters, not a release of the hold. | 1 |
+
+**Briefing output**
+
+| Award ID | Reported award amount (USD) | Evidence source |
+| --- | ---: | --- |
+| `FIXTURE-1` | 123.45 | `SYNTHETIC_TEST_FIXTURE` |
+
+The amount is for one synthetic award, not total agency spending in Puerto Rico. The test sends two scripted requests over local MCP stdio. It counts calls to a simulated backend; no model, credentials or live USAspending access are needed.
+
+From the repo root, with the project virtual environment active:
+
+```text
+python -m pip install -e ".[dev]"
+python -m pytest -q -s tests/mcp/test_a2_stdio.py::test_pr_award_briefing_row_over_synthetic_stdio
+```
+
+[Full walkthrough and limits](docs/PR_AWARD_BRIEFING_DEMO.md).
+
 ## Executive summary
 
 CIVICGATE is a local research prototype for governed MCP tool use. An AI planner proposes an action; an advisory Judge assesses it; deterministic policy authorizes, denies or holds it. Only an exact, single-use ExecutionBinding permits backend dispatch. The interface exposes the decision, execution and evidence. The project demonstrates synthetic data access, public-data READ contracts and a separate synthetic review-state WRITE, while preserving failed experiments and known limits. **Discovery is not authority.**
@@ -22,6 +48,7 @@ The original documentation checkpoint was reviewed November 12–13, 2026 agains
 
 ## Contents
 
+- [Reproducible Puerto Rico briefing demo](#reproducible-demo-a-puerto-rico-award-briefing)
 - [Post-submission clarification](docs/POST_SUBMISSION_DOCUMENTATION_2026-11-29.md)
 - [Problem and purpose](#problem-and-purpose)
 - [MCP server and tools](#mcp)
