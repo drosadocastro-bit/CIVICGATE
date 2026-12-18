@@ -31,7 +31,7 @@ From the repo root, with the project virtual environment active:
 
 ```text
 python -m pip install -e ".[dev]"
-python -m pytest -q -s tests/mcp/test_a2_stdio.py::test_pr_award_briefing_row_over_synthetic_stdio
+python -m pytest -q -s tests/mcp/test_pr_award_briefing_demo.py::test_pr_award_briefing_row_over_synthetic_stdio
 ```
 
 [Full walkthrough and limits](docs/PR_AWARD_BRIEFING_DEMO.md).
