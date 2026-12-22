@@ -13,7 +13,8 @@ from pr_award_geography_demo import (
     clarify_and_search,
 )
 from pr_award_geography_demo import MCP_REQUEST as REQUEST
-from test_a2_stdio import SEARCH, _records, synthetic_stdio
+from pr_award_geography_stdio import _records, synthetic_stdio
+from test_a2_stdio import SEARCH
 
 
 async def test_performance_briefing_end_to_end(tmp_path: Path) -> None:

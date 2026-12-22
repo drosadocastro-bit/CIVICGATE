@@ -79,9 +79,9 @@ async def test_dispatched_action_stays_bound_after_stdio_start(
 ) -> None:
     from contextlib import asynccontextmanager
 
-    import test_a2_stdio
+    import pr_award_geography_stdio
 
-    original = test_a2_stdio.synthetic_stdio
+    original = pr_award_geography_stdio.synthetic_stdio
 
     @asynccontextmanager
     async def start_then_drift(*args, **kwargs):
@@ -91,7 +91,7 @@ async def test_dispatched_action_stays_bound_after_stdio_start(
             monkeypatch.setattr(geography, "MCP_REQUEST", "not the approved request")
             yield session
 
-    monkeypatch.setattr(test_a2_stdio, "synthetic_stdio", start_then_drift)
+    monkeypatch.setattr(pr_award_geography_stdio, "synthetic_stdio", start_then_drift)
     review = Review()
     card = await review.begin()
     assert card["action"]["query"]["state_code"] == "PR"

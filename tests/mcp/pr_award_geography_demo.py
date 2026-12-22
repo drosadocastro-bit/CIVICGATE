@@ -49,7 +49,7 @@ async def search_performance() -> tuple[list[str], Decimal, int]:
     from pathlib import Path
     from tempfile import TemporaryDirectory
 
-    from test_a2_stdio import _records, synthetic_stdio
+    from pr_award_geography_stdio import _records, synthetic_stdio
 
     # Capture the exact action before startup can suspend this coroutine.
     tool, request, query = TOOL, MCP_REQUEST, PERFORMANCE_FILTER.copy()

@@ -6,8 +6,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from pr_award_geography_demo import briefing
+from pr_award_geography_stdio import _records, synthetic_stdio
 from pr_award_human_review import Review
-from test_a2_stdio import _records, synthetic_stdio
 
 from civicgate.models.requests import Search
 
