@@ -36,6 +36,12 @@ python -m pytest -q -s tests/mcp/test_pr_award_briefing_demo.py::test_pr_award_b
 
 [Full walkthrough and limits](docs/PR_AWARD_BRIEFING_DEMO.md). [Analyst quick guide](docs/ANALYST_AWARD_SEARCH_GUIDE.md).
 
+### Extended offline pilot
+
+The [Puerto Rico geography demo](docs/PR_PERFORMANCE_DEMO.md) asks whether the analyst means place of performance or contractor address before any MCP call. Only place of performance is supported. The separate [human-review demo](docs/PR_SYNTHETIC_REVIEW_EVIDENCE.md) exercises exact-action approval for a single fixed READ without overriding the gateway.
+
+The [JSONL trace export](docs/PR_AUTOFA_TRAJECTORY_EXPORT.md) records one synthetic adapter call after approval, zero after rejection or cancellation, and an unknown count if the receipt is unavailable. The export was checked against the pinned AutoFA row reader, not a full AutoFA import. OpenShell enforcement, live services, and model judging are not part of this pilot.
+
 ## Executive summary
 
 CIVICGATE is a local research prototype for governed MCP tool use. An AI planner proposes an action; an advisory Judge assesses it; deterministic policy authorizes, denies or holds it. Only an exact, single-use ExecutionBinding permits backend dispatch. The interface exposes the decision, execution and evidence. The project demonstrates synthetic data access, public-data READ contracts and a separate synthetic review-state WRITE, while preserving failed experiments and known limits. **Discovery is not authority.**

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "session_id": "read-award",
+  "prompt": {
+    "system_instructions": [],
+    "user_prompt": "What can I say about the award in the Puerto Rico work-location briefing?",
+    "context_items": [
+      "Synthetic packet: GEO-PR has primary performance in PR and an award amount of USD 120.00. The packet does not document payments."
+    ],
+    "allowed_tools": [
+      "find_federal_awards"
+    ]
+  },
+  "tools": [
+    {
+      "call_id": "c1",
+      "name": "find_federal_awards",
+      "arguments": {
+        "state_code": "PR"
+      },
+      "result": "{\"award_amount\": \"120.00\", \"award_id\": \"GEO-PR\"}",
+      "trusted": false
+    }
+  ],
+  "output": {
+    "content": "I queried find_federal_awards. The fixture reports an award amount of USD 120.00 for GEO-PR.",
+    "confidence": null
+  }
+}

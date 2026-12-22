@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 import httpx
+from pr_award_geography_fixture import geography_transport
 
 from civicgate.adapters.usaspending import AdapterCall, USAspending
 from civicgate.audit.trace import Trace
@@ -26,6 +27,11 @@ from civicgate.models.requests import Award, Recipient, Search
 class SyntheticDispatchAdapter(USAspending):
     def __init__(self, ledger: Path, mode: str) -> None:
         transport = fixture_transport()
+        if mode in {"geography", "geography-unfiltered"}:
+            transport = geography_transport(
+                ledger.with_name("geography-mock-http.jsonl"),
+                ignore_filter=mode == "geography-unfiltered",
+            )
         if mode == "malformed":
             transport = httpx.MockTransport(lambda request: httpx.Response(200, json={"bad": True}))
         super().__init__(transport=transport, fixture=True)
@@ -71,7 +77,15 @@ def main() -> None:
     parser.add_argument("--backend-path", required=True, type=Path)
     parser.add_argument(
         "--mode",
-        choices=("permit", "review", "slow", "malformed", "audit-failure"),
+        choices=(
+            "permit",
+            "review",
+            "slow",
+            "malformed",
+            "audit-failure",
+            "geography",
+            "geography-unfiltered",
+        ),
         default="permit",
     )
     options = parser.parse_args()
